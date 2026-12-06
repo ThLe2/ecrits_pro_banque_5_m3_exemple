@@ -352,6 +352,7 @@ const PDFTMK = (function(){
 const F = [
  {
   "n": 1,
+  "alias": ["dit", "dire", "dis"],
   "faux": "avez dit",
   "juste": "avez signalé",
   "fauxT": "avez dit",
@@ -361,6 +362,7 @@ const F = [
  },
  {
   "n": 2,
+  "alias": ["vu", "voir", "vois"],
   "faux": "avons vu",
   "juste": "avons étudié",
   "fauxT": "avons vu",
@@ -370,6 +372,7 @@ const F = [
  },
  {
   "n": 3,
+  "alias": ["fait", "faire"],
   "faux": "avons fait",
   "juste": "avons commis",
   "fauxT": "avons fait",
@@ -379,6 +382,7 @@ const F = [
  },
  {
   "n": 4,
+  "alias": ["eu", "avoir"],
   "faux": "a eu",
   "juste": "a entraîné",
   "fauxT": "a eu",
@@ -388,6 +392,7 @@ const F = [
  },
  {
   "n": 5,
+  "alias": ["fait", "faire"],
   "faux": "avons fait",
   "juste": "avons établi",
   "fauxT": "avons fait",
@@ -397,6 +402,7 @@ const F = [
  },
  {
   "n": 6,
+  "alias": ["mettrons", "mettre", "mis", "mise"],
   "faux": "mettrons",
   "juste": "recréditerons",
   "fauxT": "mettrons",
@@ -406,6 +412,7 @@ const F = [
  },
  {
   "n": 7,
+  "alias": ["trouve", "trouvera", "trouver"],
   "faux": "se trouvera",
   "juste": "figurera",
   "fauxT": "se trouvera",
@@ -415,6 +422,7 @@ const F = [
  },
  {
   "n": 8,
+  "alias": ["avez", "avoir"],
   "faux": "avez",
   "juste": "consultez",
   "fauxT": "avez",
@@ -424,6 +432,7 @@ const F = [
  },
  {
   "n": 9,
+  "alias": ["faisons", "faire"],
   "faux": "faisons",
   "juste": "présentons",
   "fauxT": "faisons",
@@ -433,6 +442,7 @@ const F = [
  },
  {
   "n": 10,
+  "alias": ["mettons", "mettre"],
   "faux": "mettons",
   "juste": "consacrons",
   "fauxT": "mettons",
@@ -466,6 +476,7 @@ function suggerer(L){
       const l = norm(L[i]); let ok = false;
       if(mots.length > 4){ for(let k=0;k+3<=mots.length && !ok;k++) ok = contient(l, mots.slice(k,k+3).join(' '), false); }
       else ok = contient(l, w, casse) && (w.length >= 5 || contient(l, j, casse));
+      if(!ok && f.alias) ok = f.alias.some(a => contient(l, a, false));   // le verbe noté à l'infinitif ou seul (« dit », « faire »…)
       if(ok){ pris[i] = true; return true; }
     }
     return false;
